@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { FileUpload } from './components/FileUpload';
 import { ProgressStepper } from './components/ProgressStepper';
 import { ResultsView } from './components/ResultsView';
@@ -50,48 +50,41 @@ function App() {
     };
 
     return (
-        <div className="min-h-screen" >
+        <div className="min-h-screen">
             <div className="container mx-auto px-4 py-8 max-w-7xl">
-                {/* Header */}
                 <header className="mb-8 text-center">
                     <h1 className="text-6xl font-bold mb-2" style={{ color: '#ffffff' }}>
-                        Кардиологический AI-ассистент
+                        Cardiology AI Assistant
                     </h1>
                     <p style={{ color: '#45462A' }}>
-                        Анализ кардиологических консультаций с использованием машинного обучения
+                        Analyze cardiology consultations using machine learning
                     </p>
                 </header>
 
                 <DisclaimerBanner />
 
-                {/* Error Banner */}
                 {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
 
-                {/* Main Content */}
                 <div className="space-y-6">
-                    {/* Upload Section */}
                     {currentStep === 'idle' && (
                         <div className="rounded-2xl shadow-lg p-8" style={{ backgroundColor: '#ffffff', border: '1px solid #947268' }}>
                             <FileUpload onAnalyze={handleAnalyze} />
                         </div>
                     )}
 
-                    {/* Progress Section */}
                     {currentStep !== 'idle' && currentStep !== 'error' && (
                         <div className="rounded-2xl shadow-lg p-8" style={{ backgroundColor: '#ffffff', border: '1px solid #947268' }}>
                             <ProgressStepper currentStep={currentStep} />
                         </div>
                     )}
 
-                    {/* Results Section */}
                     {result && currentStep === 'complete' && (
                         <ResultsView result={result} onReset={handleReset} />
                     )}
                 </div>
 
-                {/* Footer */}
                 <footer className="mt-12 text-center text-sm" style={{ color: '#45462A' }}>
-                    <p>Cardiology AI Agent v1.0.0 | Разработано для образовательных целей</p>
+                    <p>Cardiology AI Agent v1.0.0 | Built for educational purposes</p>
                 </footer>
             </div>
         </div>

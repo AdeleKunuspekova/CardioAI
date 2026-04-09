@@ -1,4 +1,4 @@
-import { Upload, FileSearch, Brain, Activity, MessageSquare, CheckCircle } from 'lucide-react';
+﻿import { Upload, FileSearch, Brain, Activity, MessageSquare, CheckCircle } from 'lucide-react';
 
 type AnalysisStep = 'uploading' | 'extracting' | 'phenotyping' | 'hypertensia' | 'recommendations' | 'complete';
 
@@ -7,12 +7,12 @@ interface ProgressStepperProps {
 }
 
 const steps = [
-    { id: 'uploading', label: 'Загрузка', icon: Upload },
-    { id: 'extracting', label: 'Извлечение данных', icon: FileSearch },
-    { id: 'phenotyping', label: 'Фенотипирование', icon: Brain },
-    { id: 'hypertensia', label: 'Стадия гипертензии', icon: Activity },
-    { id: 'recommendations', label: 'Рекомендации', icon: MessageSquare },
-    { id: 'complete', label: 'Завершено', icon: CheckCircle },
+    { id: 'uploading', label: 'Upload', icon: Upload },
+    { id: 'extracting', label: 'Data Extraction', icon: FileSearch },
+    { id: 'phenotyping', label: 'Phenotyping', icon: Brain },
+    { id: 'hypertensia', label: 'Hypertension Stage', icon: Activity },
+    { id: 'recommendations', label: 'Recommendations', icon: MessageSquare },
+    { id: 'complete', label: 'Complete', icon: CheckCircle },
 ];
 
 export function ProgressStepper({ currentStep }: ProgressStepperProps) {
@@ -21,11 +21,10 @@ export function ProgressStepper({ currentStep }: ProgressStepperProps) {
     return (
         <div className="space-y-6">
             <h2 className="text-2xl font-semibold" style={{ color: '#310E10' }}>
-                Обработка документа...
+                Processing Document...
             </h2>
 
             <div className="relative">
-                {/* Progress Bar */}
                 <div className="absolute top-5 left-0 w-full h-1 rounded" style={{ backgroundColor: '#947268' }}>
                     <div
                         className="h-full rounded transition-all duration-500"
@@ -36,7 +35,6 @@ export function ProgressStepper({ currentStep }: ProgressStepperProps) {
                     />
                 </div>
 
-                {/* Steps */}
                 <div className="relative flex justify-between">
                     {steps.map((step, index) => {
                         const Icon = step.icon;
@@ -75,11 +73,10 @@ export function ProgressStepper({ currentStep }: ProgressStepperProps) {
                 </div>
             </div>
 
-            {/* Current Step Info */}
             <div className="mt-8 text-center rounded-lg p-4" style={{ backgroundColor: '#F4E3B2', border: '1px solid #947268' }}>
                 <p style={{ color: '#45462A' }}>
                     {currentIndex >= 0 && currentIndex < steps.length && (
-                        <>Текущий этап: <span className="font-semibold" style={{ color: '#310E10' }}>{steps[currentIndex].label}</span></>
+                        <>Current step: <span className="font-semibold" style={{ color: '#310E10' }}>{steps[currentIndex].label}</span></>
                     )}
                 </p>
             </div>

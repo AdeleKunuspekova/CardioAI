@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Upload, FileText } from 'lucide-react';
 
 interface FileUploadProps {
@@ -30,7 +30,7 @@ export function FileUpload({ onAnalyze }: FileUploadProps) {
             if (file.name.endsWith('.docx')) {
                 setSelectedFile(file);
             } else {
-                alert('Пожалуйста, загрузите файл .docx');
+                alert('Please upload a .docx file');
             }
         }
     };
@@ -51,10 +51,9 @@ export function FileUpload({ onAnalyze }: FileUploadProps) {
         <div className="space-y-6">
             <div>
                 <h2 className="text-2xl font-semibold mb-4" style={{ color: '#310E10' }}>
-                    Загрузка консультации
+                    Upload Consultation
                 </h2>
 
-                {/* File Drop Zone */}
                 <div
                     className={`relative border-2 border-dashed rounded-xl p-8 text-center transition-all ${dragActive
                             ? 'border-[#74070E]'
@@ -89,10 +88,10 @@ export function FileUpload({ onAnalyze }: FileUploadProps) {
                         ) : (
                             <>
                                 <p className="text-lg font-medium" style={{ color: '#310E10' }}>
-                                    Перетащите файл .docx сюда
+                                    Drag and drop a .docx file here
                                 </p>
                                 <p className="text-sm" style={{ color: '#45462A' }}>
-                                    или нажмите для выбора файла
+                                    or click to choose a file
                                 </p>
                             </>
                         )}
@@ -100,28 +99,26 @@ export function FileUpload({ onAnalyze }: FileUploadProps) {
                 </div>
             </div>
 
-            {/* Model Selection */}
             <div>
                 <label className="block text-sm font-medium mb-2" style={{ color: '#310E10' }}>
-                    Модель LLM
+                    LLM Model
                 </label>
                 <select
                     value={llmModel}
                     onChange={(e) => setLlmModel(e.target.value)}
                     className="w-full px-4 py-2 rounded-lg focus:ring-2 focus:ring-[#74070E] focus:border-transparent"
-                    style={{ 
+                    style={{
                         border: '1px solid #947268',
                         backgroundColor: '#ffffff',
                         color: '#310E10'
                     }}
                 >
-                    <option value="gpt-4o-mini">GPT-4O Mini (быстрая)</option>
-                    <option value="gpt-4o">GPT-4O (точная)</option>
+                    <option value="gpt-4o-mini">GPT-4O Mini (fast)</option>
+                    <option value="gpt-4o">GPT-4O (accurate)</option>
                     <option value="gpt-4-turbo">GPT-4 Turbo</option>
                 </select>
             </div>
 
-            {/* Submit Button */}
             <button
                 onClick={handleSubmit}
                 disabled={!selectedFile}
@@ -141,7 +138,7 @@ export function FileUpload({ onAnalyze }: FileUploadProps) {
                     }
                 }}
             >
-                Начать анализ
+                Start Analysis
             </button>
         </div>
     );

@@ -1,4 +1,4 @@
-import { AlertCircle, X } from 'lucide-react';
+﻿import { AlertCircle, X } from 'lucide-react';
 
 interface ErrorBannerProps {
     message: string;
@@ -11,7 +11,7 @@ export function ErrorBanner({ message, onDismiss }: ErrorBannerProps) {
             <div className="flex items-start space-x-3">
                 <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#74070E' }} />
                 <div className="flex-1">
-                    <h3 className="text-sm font-medium mb-1" style={{ color: '#310E10' }}>Ошибка</h3>
+                    <h3 className="text-sm font-medium mb-1" style={{ color: '#310E10' }}>Error</h3>
                     <p className="text-sm mt-1" style={{ color: '#45462A' }}>{message}</p>
                 </div>
                 <button

@@ -1,4 +1,4 @@
-# from .utils import make_json_serializable, setup_logging
+﻿# from .utils import make_json_serializable, setup_logging
 from backend.app.utils import make_json_serializable, setup_logging
 from .schemas import HealthResponse, RunResponse, SampleResponse
 from agent import CardioAgent
@@ -83,13 +83,13 @@ async def get_sample_response():
             "rows_used": [0]
         },
         recommendations={
-            "summary": "Пациент с повышенным артериальным давлением...",
-            "lifestyle": "Рекомендуется снижение потребления соли...",
-            "monitoring": "Измерять АД дважды в день...",
-            "tests_to_discuss": "Обсудить с врачом необходимость дополнительных анализов",
-            "doctor_questions": "Спросите врача о целевых значениях АД",
-            "red_flags_urgent": "Немедленно обратитесь к врачу при АД выше 180/120",
-            "disclaimer": "Это образовательная информация, не заменяет консультацию врача"
+            "summary": "Patient with elevated blood pressure.",
+            "lifestyle": "Reducing salt intake is recommended.",
+            "monitoring": "Measure blood pressure twice a day.",
+            "tests_to_discuss": "Discuss the need for additional tests with your doctor.",
+            "doctor_questions": "Ask your doctor about target blood pressure values.",
+            "red_flags_urgent": "Seek immediate medical attention if blood pressure exceeds 180/120.",
+            "disclaimer": "This is educational information and does not replace medical advice."
         }
     )
 
@@ -198,3 +198,4 @@ async def run_analysis(
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+

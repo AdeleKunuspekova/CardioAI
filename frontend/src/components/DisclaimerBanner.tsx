@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+﻿import { AlertTriangle } from "lucide-react";
 
 export function DisclaimerBanner() {
     return (
@@ -7,12 +7,12 @@ export function DisclaimerBanner() {
                 <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#45462A' }} />
                 <div>
                     <h3 className="text-sm font-medium mb-1" style={{ color: '#310E10' }}>
-                        Образовательное назначение
+                        Educational Use Only
                     </h3>
                     <p className="text-sm mt-1" style={{ color: '#45462A' }}>
-                        Этот инструмент предназначен только для образовательных целей и не заменяет
-                        профессиональную медицинскую консультацию, диагностику или лечение.
-                        Всегда консультируйтесь с квалифицированным медицинским специалистом.
+                        This tool is intended for educational purposes only and does not replace
+                        professional medical advice, diagnosis, or treatment. Always consult a
+                        qualified healthcare professional.
                     </p>
                 </div>
             </div>
